@@ -40,7 +40,8 @@ Como resultado, essa característica faz com que:
 * Containers de *OSType* "linux" sejam incompatíveis com servidores de *OSType* "windows". 
 * Containers de *OSType* "linux" e *arquitetura* "x86_64" sejam incompatíveis com containers do mesmo *OSType* mas *arquitetura* "armv7l"
 
-Essa incompatibilidade não está no Docker, mas nos runtimes não conseguem abstrair o kernel, um binário (runtime) que interaja com o Kernel não consegue ser agnóstico. Nos casos de linguagem gerenciada, temos um cenário semelhante. O runtime depende do kernel, o binário da aplicação depende de uma linguagem intermediária. Isso pode ser visto com clareza no Bytecode do Java e na IL do .NET.
+Essa incompatibilidade não está no Docker, mas nos runtimes não conseguem abstrair o kernel, um binário (runtime) que interaja com o Kernel não consegue ser agnóstico. Nos casos de linguagem gerenciada, temos um cenário semelhante. O runtime depende do kernel, a aplicação, por maias que não dependa diretamente, está rodando em uma versão do runtime que é específica para um tipo de Kernel diferente. A linguagem intermediária não depende diretamente, portanto o build pode ser feito de forma agnóstica, mas a imagem base, para rodar essa aplicação vai depender do Kernel. 
+Isso pode ser visto com clareza na relação entre o Bytecode do Java e a IL do .NET.
 
 # Linux Containers
 
