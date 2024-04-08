@@ -55,8 +55,12 @@ São containers baseados em binários linux.
 
 Mesmo com Windows Containers, não é possível executar Containers Linux no Windows sem Virtualização (antigamente com Virtualbox, hoje com Hyper-v).
 
-> Com o avanço do [Windows Subsystem for Linux](http://luizcarlosfaria.net/blog/windows-subsystem-for-linux/) _HIPOTETICAMENTE_ poderíamos vislumbrar a execução do containers linux, sob o kernel do windows, emulando o kernel linux com o WSL. Mas isso é apenas um sonho. A única menção que temos em que a Microsoft se pronuncia sobre a possibilidade de executar Docker no Windows Subsystem For Linux se deu em um dos [Q&A`s do Microsoft Build 2017, Jack Hammons Program Manager do WSL na Microsoft, responde essa pergunta, enviado pela audiência](http://luizcarlosfaria.net/blog/docker-on-windows-subsystem-linux/).
-> 
+> Com o avanço do [Windows Subsystem for Linux 1](http://luizcarlosfaria.net/blog/windows-subsystem-for-linux/) _HIPOTETICAMENTE_ poderíamos vislumbrar a execução do containers linux, sob o kernel do windows, emulando o kernel linux com o WSL. Mas isso é apenas um sonho. A única menção que temos em que a Microsoft se pronuncia sobre a possibilidade de executar Docker no Windows Subsystem For Linux se deu em um dos [Q&A`s do Microsoft Build 2017, Jack Hammons Program Manager do WSL na Microsoft, responde essa pergunta, enviado pela audiência](http://luizcarlosfaria.net/blog/docker-on-windows-subsystem-linux/).
+
+Docker Desktop e o WSL2
+> Com o Docker Desktop ainda conseguimos usar o Hyper-v diretamente, mas com o WSL2 temos o Hyper-v sendo desmembrado em componentes que pudessem ser distribuídos para mais SKU's do windows, mantendo a marca HYPER-V exclusiva para algumas versões profissionais. Com essa mudança o WSL2 usa código que um dia foi do Hyper-v, mas virou um fork interno rebatizado de VirtualMachinePlatform disponível como uma feature habilitável no windows. Mas não se empolgue, é o hyper-v, só que rebatizado.
+> A macro-arquitetura se mantem estática entre Hyper-v e WSL2, entretanto no detalhe, o WSL2 usa as "lightweight virtual machines" que na visão da Microsoft são máquinas virtuais autogerenciadas pelo windows. Com alocação dinâmica de memória, podendo ceder e pedir memória para o host, diferente do que tínhamos na outra versão. Ela possui uma camada de integração para se comportar como se fosse apenas um componente rodando dentro do sistema, mas ainda estamos diante de uma máquina virtual. 
+
 
 Os anúncios:
 * [Sneak peek #3: Windows Server, version 1709 for developers](https://blogs.technet.microsoft.com/windowsserver/2017/09/13/sneak-peek-3-windows-server-version-1709-for-developers/)
